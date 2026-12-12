@@ -1,36 +1,90 @@
-# BHH Lang Playground v0.5
+<div align="center">
 
-Không gian thực hành ngôn ngữ lập trình tiếng Việt của BHHLabs. Dự án mã nguồn mở phục vụ học tập, thử nghiệm cú pháp, thuật toán và xử lý đa phương tiện.
+<img src="assets/banner.svg" alt="BHH Lang — Lập trình bằng tiếng Việt" width="100%">
 
-## Trải nghiệm trực tuyến
+# BHH Lang Playground
 
-**[▶ Chạy thử BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/)**
+**Không gian học lập trình tiếng Việt · BHHLabs**
 
-Thử viết mã, chạy thuật toán và khám phá các demo ngay trên trình duyệt, không cần cài đặt.
+[![Playground](https://img.shields.io/badge/Chạy_thử-Playground-087b85?style=for-the-badge)](https://bhhlabs.github.io/bhh-lang-gui-demo/)
+[![License](https://img.shields.io/badge/License-MIT-526776?style=for-the-badge)](LICENSE)
+[![Version](https://img.shields.io/badge/Playground-v0.5-235565?style=for-the-badge)](#giới-hạn)
 
-## Sử dụng
+[Trải nghiệm trực tuyến](https://bhhlabs.github.io/bhh-lang-gui-demo/) · [Hướng dẫn](#bắt-đầu) · [Mã nguồn](#cấu-trúc-dự-án)
 
-Mở index.html bằng trình duyệt. Sửa chương trình mẫu, nhấn Chạy mô phỏng rồi nhấn nút trong cửa sổ kết quả.
+</div>
 
-## Phòng thực hành thuật toán
+---
 
-Mở mục Thuật toán, chọn một trong 10 chương trình mẫu, nhấn Nạp mẫu, sửa mã và nhấn Chạy thuật toán. Runtime web hỗ trợ biến, hằng, biểu thức số, in(), điều kiện nếu/ngược_lại, vòng lặp trong_khi và một số hàm toán học.
+## Khám phá phòng thực hành
 
-Các bài mẫu: máy tính, giai thừa, Fibonacci, số nguyên tố, UCLN, tổng 1–N, lãi kép giả định, hình tròn, phương trình bậc hai và chẵn/lẻ.
+| Phòng thực hành | Nội dung | Trải nghiệm |
+| :--- | :--- | :--- |
+| **GUI Lab** | 3 mẫu cửa sổ và hộp thoại | [Mở GUI Lab](https://bhhlabs.github.io/bhh-lang-gui-demo/#gui) |
+| **Algorithm Lab** | 10 chương trình tính toán và thuật toán | [Mở Algorithm Lab](https://bhhlabs.github.io/bhh-lang-gui-demo/#math) |
+| **Media Lab** | Đảo màu, thang xám, Sobel, khung hình video | [Mở Media Lab](https://bhhlabs.github.io/bhh-lang-gui-demo/#media) |
+| **Tài liệu** | Cú pháp và ví dụ tiếng Việt | [Đọc hướng dẫn](https://bhhlabs.github.io/bhh-lang-gui-demo/#guide) |
 
-## Phòng thực hành hình ảnh và video
+## Chương trình đầu tiên
 
-Thử đảo màu, chuyển thang xám và phát hiện cạnh Sobel trên ảnh hoặc khung hình video. Các thao tác xử lý sử dụng JavaScript Canvas cục bộ; mã .bhh đi kèm minh họa cú pháp đề xuất.
+```text
+biến a = 25
+biến b = 5
 
-## Mã nguồn
+in("Tổng:", a + b)
+in("Tích:", a * b)
+```
 
-- index.html: giao diện GUI và phòng thực hành.
-- math-runtime.js: trình thông dịch số học thử nghiệm có giới hạn bước thực thi.
-- media-lab.js: phòng thực hành xử lý hình ảnh và khung hình video.
-- examples/xinchao.bhh: ví dụ cú pháp GUI đề xuất.
-- LICENSE: MIT.
+Kết quả kỳ vọng:
+
+```text
+Tổng: 30
+Tích: 125
+```
+
+## Bắt đầu
+
+1. Mở [BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/).
+2. Chọn phòng thực hành và nạp chương trình mẫu.
+3. Thay đổi mã nguồn hoặc tham số, chạy và quan sát kết quả.
+
+Có thể tải mã nguồn và mở index.html bằng trình duyệt để thực hành cục bộ.
+
+## Thuật toán hiện có
+
+Máy tính, giai thừa, Fibonacci, kiểm tra số nguyên tố, UCLN, tổng 1–N, lãi kép giả định, hình tròn, phương trình bậc hai và chẵn/lẻ.
+
+## Cấu trúc dự án
+
+```text
+assets/banner.svg     Nhận diện dự án
+index.html            Giao diện thực hành
+math-runtime.js       Runtime số học thử nghiệm
+media-lab.js          Xử lý ảnh và khung hình video
+examples/             Mã nguồn mẫu .bhh
+LICENSE               Giấy phép MIT
+```
 
 ## Giới hạn
 
-GUI chỉ xem trước một số chuỗi literal. Runtime số học web thực thi tập cú pháp giới hạn, dùng số JavaScript, chưa có module, mảng, hàm tự định nghĩa hoặc biên dịch native. Không sử dụng eval hoặc API key. Cú pháp thử nghiệm có thể thay đổi trong các phiên bản tương lai.
+- Runtime số học web hỗ trợ một tập cú pháp giới hạn, sử dụng số JavaScript, chưa hỗ trợ module, mảng, hàm tự định nghĩa hoặc biên dịch native.
+- GUI mô phỏng các chuỗi literal trong cú pháp mẫu.
+- Media Lab xử lý thật bằng JavaScript Canvas cục bộ; mã .bhh đi kèm minh họa API đề xuất.
+- Chưa có bộ cài SDK được phát hành tại repository này.
+- Cú pháp thử nghiệm có thể thay đổi.
 
+## Đóng góp
+
+Gửi đề xuất, báo lỗi và chia sẻ ví dụ qua [GitHub Issues](https://github.com/BHHLabs/bhh-lang-gui-demo/issues).
+
+---
+
+<div align="center">
+
+**BHHLabs · BHH Lang**
+
+Học tập · Thực hành · Nghiên cứu
+
+[MIT License](LICENSE)
+
+</div>
