@@ -2,6 +2,12 @@
 
 Không gian thực hành ngôn ngữ lập trình tiếng Việt của BHHLabs. Dự án mã nguồn mở phục vụ học tập, thử nghiệm cú pháp, thuật toán và xử lý đa phương tiện.
 
+## Trải nghiệm trực tuyến
+
+**[▶ Chạy thử BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/)**
+
+Thử viết mã, chạy thuật toán và khám phá các demo ngay trên trình duyệt, không cần cài đặt.
+
 ## Sử dụng
 
 Mở index.html bằng trình duyệt. Sửa chương trình mẫu, nhấn Chạy mô phỏng rồi nhấn nút trong cửa sổ kết quả.
