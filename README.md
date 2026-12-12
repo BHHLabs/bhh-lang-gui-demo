@@ -91,3 +91,10 @@ Học tập · Thực hành · Nghiên cứu
 [MIT License](LICENSE)
 
 </div>
+
+
+## BHH Download Center
+
+Trang [BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/#downloads) có khu vực tải xuống chỉ hiện các artifact tồn tại trong một GitHub Release công khai đã xác minh SHA-256 và trạng thái test/build. Nếu repository chưa có release hợp lệ, trang không hiển thị nút tải.
+
+Release công khai (nếu có): [GitHub Releases](https://github.com/BHHLabs/bhh-lang-gui-demo/releases). Không có binary từ repository Core riêng tư được sao chép hoặc công khai tự động.

@@ -1,0 +1,38 @@
+name: Update public BHH Download Center
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bhh-public-download-manifest
+  cancel-in-progress: false
+
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Build manifest from verified public release assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/build_download_manifest.py
+      - name: Commit manifest update when changed
+        run: |
+          if git diff --quiet -- download-manifest.json; then
+            echo "Public download manifest is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add download-manifest.json
+          git commit -m "Update public BHH download manifest"
+          git push
