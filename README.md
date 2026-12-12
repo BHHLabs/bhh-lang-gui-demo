@@ -6,10 +6,6 @@ Bản mô phỏng giao diện ngôn ngữ lập trình tiếng Việt của BHHL
 
 Mở index.html bằng trình duyệt. Sửa chương trình mẫu, nhấn Chạy mô phỏng rồi nhấn nút trong cửa sổ kết quả.
 
-## GitHub Pages
-
-Settings > Pages > Deploy from a branch > main > / (root) > Save.
-
 ## Mã nguồn
 
 - index.html: HTML, CSS và JavaScript độc lập.
