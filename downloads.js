@@ -9,7 +9,7 @@
   function safeReleaseUrl(value) {
     try {
       const parsed = new URL(value);
-      return parsed.protocol === "https:" && parsed.hostname === "github.com" && parsed.pathname.includes("/releases/download/") ? parsed.href : null;
+      return parsed.protocol === "https:" && parsed.hostname === "github.com" && parsed.href.startsWith(expectedPrefix) ? parsed.href : null;
     } catch { return null; }
   }
 
@@ -61,3 +61,4 @@
     })
     .catch(() => { status.textContent = "Chưa đọc được thông tin release công khai. Không có liên kết tải giả."; });
 })();
+
