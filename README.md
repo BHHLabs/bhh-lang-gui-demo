@@ -2,6 +2,8 @@
 
 <img src="assets/banner.svg" alt="BHH Lang — Lập trình bằng tiếng Việt" width="100%">
 
+<img src="assets/logo.webp" alt="Biểu tượng BHH Lang" width="100">
+
 # BHH Lang Playground
 
 **Không gian học lập trình tiếng Việt · BHHLabs**
@@ -57,7 +59,8 @@ Máy tính, giai thừa, Fibonacci, kiểm tra số nguyên tố, UCLN, tổng 1
 ## Cấu trúc dự án
 
 ```text
-assets/banner.svg     Nhận diện dự án
+assets/banner.svg     Banner thương hiệu
+assets/logo.webp      Biểu tượng thương hiệu
 index.html            Giao diện thực hành
 math-runtime.js       Runtime số học thử nghiệm
 media-lab.js          Xử lý ảnh và khung hình video
