@@ -1,0 +1,8 @@
+nhập giao_diện
+biến cửa_sổ = giao_diện.cửa_sổ(tiêu_đề: "BHH Lang")
+hàm xin_chào() {
+    giao_diện.thông_báo(nội_dung: "Xin chào Hùng!")
+}
+cửa_sổ.thêm_nhãn(chữ: "BHH LANG")
+cửa_sổ.thêm_nút(chữ: "Xin chào", khi_nhấn: xin_chào)
+cửa_sổ.chạy()
