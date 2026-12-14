@@ -5,8 +5,9 @@ function interpret(source, graphX){
  if(source.length>12000)throw Error("Chương trình quá dài");
  const tokens=[];let pos=0;
  const re=/\s+|#[^\n]*|"(?:[^"\\\n]|\\["\\nrt])*"|\d+(?:\.\d+)?|[\p{L}_][\p{L}\p{M}\p{N}_]*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\*\*|==|!=|<=|>=|[+*/%<>=(),;{}^!×÷−√∛≤≥≠-]/uy;
+ const symbols=new Map(Object.entries({"×":"*","÷":"/","−":"-","≤":"<=","≥":">=","≠":"!=","**":"^"}));
  source=source.normalize("NFC");
- while(pos<source.length){re.lastIndex=pos;const m=re.exec(source);if(!m)throw Error("Ký tự không hợp lệ tại "+pos);pos=re.lastIndex;if(!/^\s|^#/.test(m[0]))tokens.push(({"×":"*","÷":"/","−":"-","≤":"<=","≥":">=","≠":"!=","**":"^"})[m[0]]??m[0]);}
+ while(pos<source.length){re.lastIndex=pos;const m=re.exec(source);if(!m)throw Error("Ký tự không hợp lệ tại "+pos);pos=re.lastIndex;if(!/^\s|^#/.test(m[0]))tokens.push(symbols.get(m[0])??m[0]);}
  let i=0,depth=0;const peek=()=>tokens[i],take=()=>tokens[i++],eat=x=>peek()===x?(i++,true):false,need=x=>{if(!eat(x))throw Error("Thiếu "+x+" tại token "+i);};
  const name=()=>{const t=take();if(!t||!/^\p{L}|^_/u.test(t))throw Error("Cần tên biến");return t;};
  const prec={"==":1,"!=":1,"<":2,">":2,"<=":2,">=":2,"+":3,"-":3,"*":4,"/":4,"%":4,"^":6};
