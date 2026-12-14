@@ -119,3 +119,10 @@ Hướng tích hợp: build cùng evaluator trong workspace Core riêng tư bằ
 Mốc hiện tại: môi trường có clang++ và wasm-ld nhưng thiếu emcc và sysroot Emscripten đã xác minh, Python 3.13/UCD15.1 không khớp generator Unicode 14 của Core. Không lấy mã nguồn hoặc binary từ kho riêng tư đưa vào kho công khai; không đổi Core, main, Release hoặc CI. Build thử nghiệm phải thực hiện trong checkout Core được phép, xác minh .bhh/.dcy Việt–Anh và lỗi/giới hạn tài nguyên qua chính WASM, so sánh với CLI Native. Không công bố artifact cho đến khi có phê duyệt riêng.
 
 Tài liệu tham khảo: [Emscripten compiler settings](https://emscripten.org/docs/tools_reference/settings_reference.html), [Connecting C++ and JavaScript](https://emscripten.org/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.html).
+
+
+## Dòng Chảy Việt Academy (development)
+
+Mở `academy.html` từ Playground hoặc Studio. Giáo trình gồm 20 bài: 13 bài Web có ví dụ chỉnh sửa, chạy thực, bài tập chấm theo đầu ra, lời giải, tải `.dcy` và lưu tiến độ trên thiết bị; 7 bài Core tham khảo về hàm, danh sách, từ điển, vòng lặp khoảng, logic, module và CLI. Bảng lệnh phân biệt rõ phạm vi Web và Core. Không chạy giả lập kết quả Core; cần Core tương thích để nghiệm thu các ví dụ này.
+
+Kiểm tra JavaScript: 26/26 ví dụ và lời giải Web khớp đầu ra; 10 mẫu toán hiện có thực thi không lỗi. Chưa kiểm thử tương tác Academy trong Chromium hay xác minh triển khai Pages.
