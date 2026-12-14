@@ -98,3 +98,13 @@ Học tập · Thực hành · Nghiên cứu
 Trang [BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/#downloads) có khu vực tải xuống chỉ hiện các artifact tồn tại trong một GitHub Release công khai đã xác minh SHA-256 và trạng thái test/build. Nếu repository chưa có release hợp lệ, trang không hiển thị nút tải.
 
 Release công khai (nếu có): [GitHub Releases](https://github.com/BHHLabs/bhh-lang-gui-demo/releases). Không có binary từ repository Core riêng tư được sao chép hoặc công khai tự động.
+
+## Dòng Chảy Việt Studio (development)
+
+Mở `ide.html` từ Playground. IDE quản lý tối đa 20 bản nháp `.dcy` hoặc `.bhh`, mỗi tệp tối đa 64 KiB UTF-8, hỗ trợ tạo/mở/đổi tên/xóa/tải xuống, xem màu cú pháp và giao diện responsive. Bản nháp lưu trong localStorage nếu có; không thay thế sao lưu tệp.
+
+- Web thử nghiệm chạy trực tiếp bằng `math-runtime.js`, tối đa 12.000 ký tự; hỗ trợ tập con số học và bí danh let/const/if/else/while. Không phải Native Core, không tương đương đầy đủ ngữ nghĩa Dòng Chảy Việt.
+- Core adapter gọi POST `/api/run` với `{source}` và nhận backend `native-restricted` hoặc `python-reference`. Chỉ được chọn trên localhost, yêu cầu IDE được phục vụ cùng origin bởi Web Studio tương thích. Trang GitHub Pages không gửi mã sang localhost; mở Web Studio local bằng liên kết riêng. Chưa tích hợp adapter vào repository Core, chưa nghiệm thu HTTP Native thật. Không fallback khi Core lỗi.
+- Tô màu ở chế độ xem chỉ đọc; chưa có debugger, cây thư mục phân cấp, compiler WASM hoặc đồng bộ đám mây.
+
+Kiểm tra development: runtime toán 10/10; Chromium nạp HTML trực tiếp với localStorage double: hóa đơn Việt/Anh, chuỗi, lỗi/khôi phục, đổi tên/nháp, mở/tải UTF-8, tô màu, responsive 360/393/768/1280 và khóa Core ngoài loopback đều đạt. Môi trường chặn điều hướng HTTP/file; không coi đây là kiểm thử triển khai GitHub Pages hay Core end-to-end.
