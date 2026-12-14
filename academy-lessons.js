@@ -1,5 +1,3 @@
-"use strict";
-// Public curriculum: original examples, no private Core source.
 globalThis.DCYAcademyLessons = [
   [
     "01",
@@ -493,10 +491,13 @@ globalThis.DCYAcademyLessons = [
   [
     "49",
     "Định dạng đầu ra",
-    "core",
-    "Thuộc tính màu/đậm là tính năng Core tùy phiên bản; đầu ra văn bản vẫn là Xin chào.",
+    "web",
+    "Màu, nền, đậm, nghiêng, gạch, cỡ; gạch_ngang, phông, căn là mở rộng Web.",
     "in(\"Xin chào\", màu: \"#00FF88\", đậm: bật)",
-    "Xin chào"
+    "Xin chào",
+    "In chữ BHHLabs bằng màu đỏ.",
+    "in(\"BHHLabs\", màu: \"đỏ\")",
+    "BHHLabs"
   ],
   [
     "50",
