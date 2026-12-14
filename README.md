@@ -121,8 +121,20 @@ Mốc hiện tại: môi trường có clang++ và wasm-ld nhưng thiếu emcc v
 Tài liệu tham khảo: [Emscripten compiler settings](https://emscripten.org/docs/tools_reference/settings_reference.html), [Connecting C++ and JavaScript](https://emscripten.org/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.html).
 
 
-## Dòng Chảy Việt Academy (development)
+## Dòng Chảy Việt Academy v0.2 (development)
 
-Mở `academy.html` từ Playground hoặc Studio. Giáo trình gồm 20 bài: 13 bài Web có ví dụ chỉnh sửa, chạy thực, bài tập chấm theo đầu ra, lời giải, tải `.dcy` và lưu tiến độ trên thiết bị; 7 bài Core tham khảo về hàm, danh sách, từ điển, vòng lặp khoảng, logic, module và CLI. Bảng lệnh phân biệt rõ phạm vi Web và Core. Không chạy giả lập kết quả Core; cần Core tương thích để nghiệm thu các ví dụ này.
+Mở `academy.html` từ Playground hoặc Studio. Giáo trình gồm 50 bài: 35 bài Web có ví dụ chỉnh sửa, chạy thực, bài tập chấm theo đầu ra, lời giải, tải .dcy và lưu tiến độ; 15 bài Core tham khảo. Dữ liệu bài học nằm trong academy-lessons.js. Bảng lệnh phân biệt phạm vi Web và Core. Các ví dụ Core cần runtime tương thích để nghiệm thu.
 
-Kiểm tra JavaScript: 26/26 ví dụ và lời giải Web khớp đầu ra; 10 mẫu toán hiện có thực thi không lỗi. Chưa kiểm thử tương tác Academy trong Chromium hay xác minh triển khai Pages.
+### Quy chuẩn trình bày dấu chấm phẩy
+
+```text
+in("hello bạn");
+in("hello bạn") ;
+in("hello bạn")
+```
+
+Ba cách trên đều cho cùng đầu ra trong Web Runtime. Khuyến nghị viết dấu ; sát câu lệnh nếu sử dụng. Dấu ; là tùy chọn cuối dòng; dùng ; để phân cách nhiều lệnh trên cùng dòng. Thụt lề 4 dấu cách. Không thay đổi dấu ; trong chuỗi hoặc ghi chú.
+
+Studio formatter chuẩn hóa khoảng trắng trước dấu ; ngoài chuỗi và ghi chú, giữ nguyên nội dung lệnh và không tự thêm dấu ;. Quy tắc trình bày không phải thay đổi ngữ pháp Core.
+
+Kiểm tra JavaScript: 70/70 ví dụ và lời giải Web, 7/7 ca formatter, 3/3 cách viết in và 10/10 mẫu thuật toán tại mốc giáo trình 50 bài. Chưa nghiệm thu Chromium v0.3/Academy hoặc xác minh GitHub Pages. Không tuyên bố các mẫu Core đã chạy Native.
