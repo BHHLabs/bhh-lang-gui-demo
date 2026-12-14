@@ -21,8 +21,9 @@
   }
 
   function addCard(product) {
+    if (!product || typeof product !== "object" || typeof product.sha256 !== "string" || !/^[a-f0-9]{64}$/i.test(product.sha256) || typeof product.version !== "string" || !product.version.trim() || typeof (product.label || product.name) !== "string") return;
     const url = safeReleaseUrl(product.download_url);
-    if (!url || !Number.isFinite(product.size_bytes) || product.size_bytes <= 0) return;
+    if (!url || !Number.isSafeInteger(product.size_bytes) || product.size_bytes <= 0) return;
     const card = document.createElement("article");
     card.className = "download-card";
     const title = document.createElement("h3");
@@ -42,8 +43,8 @@
   fetch("download-manifest.json", { cache: "no-store" })
     .then(response => { if (!response.ok) throw new Error("Manifest chưa được phát hành"); return response.json(); })
     .then(manifest => {
-      const release = manifest.current_release;
-      if (manifest.status !== "ready" || !release || release.test_status !== "PASS" || release.build_status !== "PASS") {
+      const release = manifest && manifest.current_release;
+      if (!manifest || manifest.status !== "ready" || !release || release.test_status !== "PASS" || release.build_status !== "PASS") {
         status.textContent = "Chưa có gói công khai đã kiểm thử. Liên kết tải sẽ hiện sau khi có release hợp lệ.";
         return;
       }
