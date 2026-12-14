@@ -99,12 +99,23 @@ Trang [BHH Lang Playground](https://bhhlabs.github.io/bhh-lang-gui-demo/#downloa
 
 Release công khai (nếu có): [GitHub Releases](https://github.com/BHHLabs/bhh-lang-gui-demo/releases). Không có binary từ repository Core riêng tư được sao chép hoặc công khai tự động.
 
-## Dòng Chảy Việt Studio (development)
+## Dòng Chảy Việt Studio v0.2 (development)
 
-Mở `ide.html` từ Playground. IDE quản lý tối đa 20 bản nháp `.dcy` hoặc `.bhh`, mỗi tệp tối đa 64 KiB UTF-8, hỗ trợ tạo/mở/đổi tên/xóa/tải xuống, xem màu cú pháp và giao diện responsive. Bản nháp lưu trong localStorage nếu có; không thay thế sao lưu tệp.
+Mở `ide.html` từ Playground. IDE quản lý tối đa 20 bản nháp .dcy hoặc .bhh, mỗi tệp tối đa 64 KiB UTF-8. Tạo, mở, đổi tên, xóa, tải tệp; tô màu trực tiếp khi soạn thảo, hỗ trợ sự kiện IME, đồng bộ cuộn và thu gọn workspace trên màn hình hẹp. Logo dùng asset công khai hiện có, ký hiệu DCV dự phòng nếu ảnh không tải được.
 
-- Web thử nghiệm chạy trực tiếp bằng `math-runtime.js`, tối đa 12.000 ký tự; hỗ trợ tập con số học và bí danh let/const/if/else/while. Không phải Native Core, không tương đương đầy đủ ngữ nghĩa Dòng Chảy Việt.
-- Core adapter gọi POST `/api/run` với `{source}` và nhận backend `native-restricted` hoặc `python-reference`. Chỉ được chọn trên localhost, yêu cầu IDE được phục vụ cùng origin bởi Web Studio tương thích. Trang GitHub Pages không gửi mã sang localhost; mở Web Studio local bằng liên kết riêng. Chưa tích hợp adapter vào repository Core, chưa nghiệm thu HTTP Native thật. Không fallback khi Core lỗi.
-- Tô màu ở chế độ xem chỉ đọc; chưa có debugger, cây thư mục phân cấp, compiler WASM hoặc đồng bộ đám mây.
+- Workspace lưu nháp trong localStorage nếu có. Xuất JSON để sao lưu cả workspace; nhập JSON kiểm tra phiên bản, tên, kích thước, tệp trùng và tệp đang mở trước khi hỏi xác nhận thay thế. Không tự ghi đè nếu dữ liệu lỗi hoặc người dùng hủy.
+- Web thử nghiệm chạy trực tiếp bằng math-runtime.js, tối đa 12.000 ký tự; hỗ trợ tập con số học và bí danh let/const/if/else/while. Không phải Native Core, không tương đương đầy đủ ngữ nghĩa Dòng Chảy Việt.
+- Core adapter gọi POST /api/run với {source} và nhận backend native-restricted hoặc python-reference. Chỉ được chọn trên localhost, yêu cầu IDE được phục vụ cùng origin bởi Web Studio tương thích. GitHub Pages không gửi mã sang localhost; mở Web Studio local bằng liên kết riêng. Chưa tích hợp adapter vào repository Core, chưa nghiệm thu HTTP Native thật. Không fallback khi Core lỗi.
+- Chưa có debugger, cây thư mục phân cấp, compiler WASM hoặc đồng bộ đám mây.
 
-Kiểm tra development: runtime toán 10/10; Chromium nạp HTML trực tiếp với localStorage double: hóa đơn Việt/Anh, chuỗi, lỗi/khôi phục, đổi tên/nháp, mở/tải UTF-8, tô màu, responsive 360/393/768/1280 và khóa Core ngoài loopback đều đạt. Môi trường chặn điều hướng HTTP/file; không coi đây là kiểm thử triển khai GitHub Pages hay Core end-to-end.
+### Kết quả kiểm thử development
+
+Chromium: 15 nhóm kiểm thử đạt, gồm Việt–Anh .bhh/.dcy, chuỗi/ghi chú, lỗi/khôi phục, tô màu trực tiếp, IME mô phỏng, đồng bộ cuộn, mở/tải UTF-8, sao lưu/khôi phục/hủy/từ chối dữ liệu lỗi, khôi phục nháp với localStorage double, responsive và đồng bộ kích thước 360/393/768/1280, menu mobile và khóa Core ngoài loopback. Node.js: 10/10 chương trình toán có đầu ra khớp kỳ vọng. HTML nạp trực tiếp do môi trường chặn điều hướng HTTP/file; chưa kiểm thử GitHub Pages thật, bàn phím Android thật, hoặc Core end-to-end.
+
+### Native WebAssembly — chưa triển khai binary
+
+Hướng tích hợp: build cùng evaluator trong workspace Core riêng tư bằng Emscripten; dùng ABI JSON hiện có thay vì viết interpreter khác. Chọn đầu ra ES module modularized, export đúng hàm ABI và phương thức chuyển đổi UTF-8, cấp/giải phóng bộ nhớ theo hợp đồng ABI đã kiểm chứng. Nạp module trong Web Worker riêng, giới hạn kích thước input/output và bộ nhớ, đặt deadline, terminate worker nếu quá hạn. Không fallback sang JS khi WASM được chọn nhưng lỗi. Chỉ bật chế độ Native WASM sau khi manifest, hash và nghiệm thu artifact phù hợp; không có binary giả hoặc nút tải giả.
+
+Mốc hiện tại: môi trường có clang++ và wasm-ld nhưng thiếu emcc và sysroot Emscripten đã xác minh, Python 3.13/UCD15.1 không khớp generator Unicode 14 của Core. Không lấy mã nguồn hoặc binary từ kho riêng tư đưa vào kho công khai; không đổi Core, main, Release hoặc CI. Build thử nghiệm phải thực hiện trong checkout Core được phép, xác minh .bhh/.dcy Việt–Anh và lỗi/giới hạn tài nguyên qua chính WASM, so sánh với CLI Native. Không công bố artifact cho đến khi có phê duyệt riêng.
+
+Tài liệu tham khảo: [Emscripten compiler settings](https://emscripten.org/docs/tools_reference/settings_reference.html), [Connecting C++ and JavaScript](https://emscripten.org/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.html).
